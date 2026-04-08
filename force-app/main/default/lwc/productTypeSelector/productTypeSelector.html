@@ -1,0 +1,134 @@
+<template>
+    <!-- Product Type Hardware Confirmation Popup
+    <template if:true={showHardwarePopup}>
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-hardware" aria-modal="true" 
+                 aria-describedby="modal-content-hardware" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <h1 class="slds-modal__title slds-hyphenate header" id="modal-heading-hardware">
+                        Product Type Selection
+                    </h1>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-hardware">
+                    <template if:true={validationMessage}>
+                        <div class="slds-box slds-theme_warning slds-m-bottom_small">
+                            <p><strong>Warning:</strong></p>
+                            <p>{validationMessage}</p>
+                        </div>
+                    </template>
+                    <p class="content"><strong>Is this Hardware?</strong></p>
+                    <p class="slds-text-body_small slds-m-top_small">
+                        Selecting "Yes" will set all products to Hardware. 
+                        Selecting "No" will allow you to set each product type individually.
+                    </p>
+                </div>
+                <footer class="slds-modal__footer">
+                    <lightning-button 
+                        variant="brand" 
+                        label="Yes" 
+                        title="yes" 
+                        class="slds-m-right_small" 
+                        onclick={handleHardwareYesClick}>
+                    </lightning-button>
+                    <lightning-button 
+                        variant="destructive" 
+                        label="No" 
+                        title="no" 
+                        onclick={handleHardwareNoClick}>
+                    </lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+    <!Manual Product Type Selection Popup -->
+    <!-- <template if:true={showManualSelectionPopup}>
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-manual" aria-modal="true" 
+                 aria-describedby="modal-content-manual" class="slds-modal slds-fade-in-open slds-modal_large">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <h1 class="slds-modal__title slds-hyphenate header" id="modal-heading-manual">
+                        Select Product Type for Each Line Item
+                    </h1>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-manual">
+                    <template if:true={validationMessage}>
+                        <div class="slds-box slds-theme_info slds-m-bottom_medium">
+                            <p><strong>Note:</strong></p>
+                            <p>{validationMessage}</p>
+                            <p class="slds-m-top_small"><strong>Please assign a Product Type to all items before saving.</strong></p>
+                        </div>
+                    </template>
+                    <div class="slds-scrollable" style="max-height: 400px;">
+                        <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_fixed-layout">
+                            <thead>
+                                <tr class="slds-line-height_reset">
+                                    <th scope="col" style="width: 30%;">
+                                        <div class="slds-truncate" title="Product Name">Product Name</div>
+                                    </th>
+                                    <th scope="col" style="width: 15%;">
+                                        <div class="slds-truncate" title="Quantity">Quantity</div>
+                                    </th>
+                                    <th scope="col" style="width: 15%;">
+                                        <div class="slds-truncate" title="Unit Price">Unit Price</div>
+                                    </th>
+                                    <th scope="col" style="width: 40%;">
+                                        <div class="slds-truncate" title="Product Type">
+                                            Product Type <span class="slds-text-color_error">*</span>
+                                        </div>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template for:each={quoteLineItems} for:item="item">
+                                    <tr key={item.lineItemId} class={item.rowClass}>
+                                        <td data-label="Product Name">
+                                            <div class="slds-truncate" title={item.productName}>
+                                                {item.productName}
+                                            </div>
+                                        </td>
+                                        <td data-label="Quantity">
+                                            <div class="slds-truncate">{item.quantity}</div>
+                                        </td>
+                                        <td data-label="Unit Price">
+                                            <div class="slds-truncate">{item.unitPrice}</div>
+                                        </td>
+                                        <td data-label="Product Type">
+                                            <lightning-combobox
+                                                name="productType"
+                                                value={item.productType}
+                                                placeholder="Select Product Type"
+                                                options={productTypeOptions}
+                                                data-product-id={item.productId}
+                                                data-line-item-id={item.lineItemId}
+                                                onchange={handleProductTypeChange}
+                                                required
+                                                variant={item.comboboxVariant}>
+                                            </lightning-combobox>
+                                        </td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <footer class="slds-modal__footer">
+                    <lightning-button 
+                        variant="brand" 
+                        label="Save" 
+                        title="Save" 
+                        onclick={handleManualSave}>
+                    </lightning-button>
+                    <lightning-button 
+                        variant="neutral" 
+                        label="Cancel" 
+                        title="Cancel" 
+                        onclick={handleManualCancel}>
+                    </lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>  -->
+</template>

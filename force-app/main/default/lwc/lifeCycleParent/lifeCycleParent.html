@@ -1,0 +1,17 @@
+<template>
+    <lightning-card title="LWC Parent Hook Cycle">
+        <div class="slds-m-around_medium">   
+            <template if:true={isChildVisible}>
+            <lightning-button label="Remove Child" title="Remove Child" variant="brand" onclick={handleClick}></lightning-button>
+            </template>  
+            <template if:false={isChildVisible}>
+            <lightning-button label="Show Child" title="Show Child" variant="brand" onclick={handleClick}></lightning-button>
+            </template>
+            <template if:true={isChildVisible}>
+            <c-life-cycle-child></c-life-cycle-child>  
+            </template>
+            <!--<div>{name}</div>-->         
+        </div>
+    </lightning-card>
+    
+</template>

@@ -1,0 +1,90 @@
+<template>
+    <lightning-card title={cardTitle} icon-name={cardIcon}>
+        <div class="slds-m-around_medium">
+
+            <!-- Progress Bar -->
+            <div class="slds-grid slds-wrap slds-m-bottom_medium slds-align_absolute-center">
+                <div class="slds-col slds-size_1-of-1 slds-text-align_center">
+                    <p class="slds-text-title_bold slds-m-bottom_x-small">
+                        Progress: {answeredCount} / {totalQuestions}
+                    </p>
+                    <lightning-progress-bar value={progressValue} variant="base"></lightning-progress-bar>
+                </div>
+            </div> 
+
+            <!-- Quiz Questions (Paginated) -->
+            <template for:each={paginatedQuestions} for:item="ques">
+                <div key={ques.id} class="slds-m-vertical_medium slds-box slds-theme_default slds-p-around_medium">
+                    
+                    <!-- Question Number + Text -->
+                    <p class="slds-text-heading_small slds-text-title_bold slds-m-bottom_small">
+                        {ques.displayNumber}. {ques.question1}
+                    </p>
+
+                    <!-- Options -->
+                    <lightning-radio-group
+                        name={ques.id}
+                        options={ques.options}
+                        type="radio"
+                        value={ques.selectedValue}
+                        onchange={handleOptionChange}
+                        disabled={ques.isAnswered}>
+                    </lightning-radio-group>
+
+                    <!-- Feedback -->
+                    <template if:true={ques.isAnswered}>
+                        <div class="slds-m-top_small">
+                            <template if:true={ques.isCorrect}>
+                                <p class="slds-text-color_success slds-text-title_bold slds-text-body_regular">
+                                     Correct Answer
+                                </p>
+                            </template> 
+                            <template if:false={ques.isCorrect}>
+                                <p class="slds-text-color_error slds-text-body_regular">
+                                     Incorrect. Correct Answer: 
+                                    <span class="slds-text-title_bold"> {ques.correctAnswer}</span>
+                                </p>
+                            </template>
+                        </div>
+                    </template>
+                </div>
+            </template>
+
+            <!-- Pagination Controls -->
+            <div class="slds-grid slds-grid_align-spread slds-m-top_medium slds-align_absolute-center">
+                <lightning-button 
+                    label="Previous" 
+                    icon-name="utility:arrow_left"
+                    icon-position="left"
+                    variant="neutral"
+                    onclick={handlePrevious}
+                    disabled={isFirstPage}>
+                </lightning-button>
+
+                <p class="slds-text-title_bold">Page {currentPage} of {totalPages}</p>
+
+                <lightning-button 
+                    label="Next" 
+                    icon-name="utility:arrow_right"
+                    icon-position="right"
+                    variant="brand"
+                    onclick={handleNext}
+                    disabled={isLastPage}>
+                </lightning-button>
+            </div>
+
+            <!-- Final Score Section with Green Background -->
+            <template if:true={isQuizCompleted}>
+                <div class="slds-box slds-theme_success slds-p-around_medium slds-m-top_large slds-text-align_center">
+                    <p class="slds-text-heading_medium slds-text-title_bold slds-text-color_inverse">
+                         Quiz Completed!
+                    </p>
+                    <p class="slds-text-heading_small slds-m-top_small slds-text-color_inverse">
+                        Your Final Score: <strong>{score}</strong> / {totalQuestions}
+                    </p>
+                </div>
+            </template>
+
+        </div> 
+    </lightning-card>
+</template>

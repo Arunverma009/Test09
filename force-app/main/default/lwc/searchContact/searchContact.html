@@ -1,0 +1,26 @@
+<template>
+    <lightning-card title="Search Contact Name starting with Using Wire Property and Wire Function ">
+    <lightning-input label="Enter the Name to be searched " type="Text" value={searchKey} onchange={handleChange}>
+     </lightning-input>
+     <!--****** Wire a Property*****-->
+        <!-- <template if:true={contact.data}>
+            <template for:each={contact.data} for:item="con">
+            <p key={con.id}>FirstName: {con.FirstName}</p>
+            <p key={con.id}>LastName: {con.LastName}</p>
+            <p key={con.id}>Phone: {con.Phone}</p>
+        </template>
+        </template>
+        <template if:true={contact.error}>
+            Sorry we cannot display the records {contact.error}
+        </template> -->
+        <!-- ****** Wire a function***** -->
+        <template for:each={condata} for:item="cn">
+            <p key={cn.id}>FirstName:{cn.FirstName}</p>
+            <p key={cn.id}>LastName: {cn.LastName}</p>
+            <p key={cn.id}>Phone: {cn.Phone}</p>
+        </template>
+        <template if:true={error}>
+            Sorry we cannot display the records {error}
+        </template>
+    </lightning-card> 
+</template>

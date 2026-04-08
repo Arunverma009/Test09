@@ -1,0 +1,22 @@
+<template>
+    <lightning-card title="Bitly URL Shortener">
+        <div class="slds-p-around_medium">
+            <span>
+            <lightning-input type="url" label="Enter Long URL" value={longUrl} onchange={handleChange}> </lightning-input>
+            <br/>
+            
+            <lightning-button  label="Get Short URL"  variant="brand"  class="slds-m-top_medium" onclick={handleShorten}></lightning-button>
+            </span>
+            <template if:true={shortUrl}>
+        
+                <p class="slds-m-top_medium">
+                     Short URL: 
+                    <a href={shortUrl} target="_blank">{shortUrl}</a>
+                </p>
+            </template>
+            <template if:true={error}>
+                <p class="slds-text-color_error slds-m-top_medium">{error}</p>
+            </template>
+        </div>
+    </lightning-card>
+</template>

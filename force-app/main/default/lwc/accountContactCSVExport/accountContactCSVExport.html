@@ -1,0 +1,36 @@
+<template>
+   <!-- <lightning-card title="Export Related Records" icon-name="standard:contact">
+    <div class="slds-p-around_medium">
+    <lightning-button label="Export Contacts to CSV" variant="brand" onclick={handleClick}></lightning-button>
+    </div>
+   </lightning-card> -->
+    <lightning-card title="Export Related Records" icon-name="standard:contact">
+        <div class="slds-p-around_medium slds-grid slds-wrap slds-grid_vertical-align-center slds-grid_align-center slds-box slds-theme_default slds-var-m-around_medium">
+
+            
+            <div class="slds-size_1-of-1 slds-text-align_center slds-m-bottom_medium">
+                <p class="slds-text-heading_small slds-m-bottom_x-small">
+                    Export Related Contacts
+                </p>
+                <p class="slds-text-body_regular slds-text-color_weak">
+                    Download all Contacts associated with this Account as a CSV file.
+                </p>
+            </div>
+
+            <!-- Button section -->
+             <div class="slds-size_1-of-1 slds-text-align_center">
+                <lightning-button 
+                    label="Export Contacts to CSV"
+                    icon-name="utility:download"
+                    icon-position="left"
+                    variant="brand"
+                    onclick={handleClick}>
+                </lightning-button>
+            </div> 
+        </div>
+    <!-- <lightning-card title="Exporting Contacts..." icon-name="standard:contact">
+        <div class="slds-p-around_medium">
+            Download in progress. Please wait...
+        </div>-->
+    </lightning-card>
+</template>

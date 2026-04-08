@@ -1,0 +1,21 @@
+/* Custom styles for Quote Editor */
+
+.group-header-row {
+    background-color: #f3f3f3;
+    font-weight: bold;
+}
+
+.group-child-row {
+    background-color: #ffffff;
+}
+
+/* Ensure accordion sections have proper spacing */
+lightning-accordion-section {
+    margin-bottom: 0.5rem;
+}
+
+/* Style for accordion labels to make groups stand out */
+lightning-accordion-section::part(summary) {
+    font-weight: 600;
+    background-color: #f4f6f9;
+}

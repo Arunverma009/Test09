@@ -1,0 +1,11 @@
+<template>
+    <lightning-card title="Loop" icon-name="custom:custom14">
+        <div class="slds-m-around_medium">
+            <div>
+              <template for:each={cities} for:item="city">
+                <p key={city.id}>{city.name}</p>
+            </template>
+            </div>
+            </div>
+        </lightning-card>   
+</template>

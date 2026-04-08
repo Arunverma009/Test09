@@ -1,0 +1,8 @@
+<template>
+    <lightning-card title="Parent Component">
+        <div class="slds-m-around_medium">
+            <lightning-input label="Enter Message" value={message} onchange={handleChange}></lightning-input>
+            <c-lwc_-task-child message-from-parent={message}></c-lwc_-task-child>
+        </div>
+    </lightning-card>
+</template>

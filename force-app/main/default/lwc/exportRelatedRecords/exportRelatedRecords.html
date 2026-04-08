@@ -1,0 +1,10 @@
+<template>
+    <lightning-card title={cardTitle} icon-name="standard:record">
+        <div class="slds-p-around_medium">
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Exporting records..." size="medium"></lightning-spinner>
+                <p>Exporting related {childObjectLabel}... please wait.</p>
+            </template>
+        </div>
+    </lightning-card>
+</template>

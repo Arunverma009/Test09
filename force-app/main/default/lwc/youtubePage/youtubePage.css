@@ -1,0 +1,121 @@
+.youtube-page {
+    display: flex;
+    background-color: #0f0f0f;
+    color: #fff;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 80px;
+    background-color: #181818;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 1rem;
+}
+.sidebar-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #fff;
+    cursor: pointer;
+    margin: 1rem 0;
+}
+.sidebar-item:hover {
+    background-color: #272727;
+    border-radius: 10px;
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #303030;
+    background-color: #0f0f0f;
+    padding: 0.5rem 1rem;
+}
+.youtube-logo {
+    width: 100px;
+}
+.search-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.search-input lightning-input {
+    --slds-c-input-color-background: #181818;
+    --slds-c-input-text-color: #fff;
+}
+.search-button {
+    background-color: #272727;
+    border-radius: 0.5rem;
+}
+
+/* Tags */
+.tags-row {
+    display: flex;
+    overflow-x: auto;
+    gap: 1rem;
+    background-color: #181818;
+    padding: 0.5rem 1rem;
+}
+.tag {
+    background-color: #303030;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    white-space: nowrap;
+    cursor: pointer;
+}
+.tag.selected {
+    background-color: #fff;
+    color: #000;
+}
+
+/* Shorts */
+.shorts {
+    padding: 1rem;
+}
+.shorts-container {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+}
+.short-card img {
+    width: 150px;
+    height: 250px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+.short-title {
+    font-size: 0.9rem;
+    margin-top: 0.3rem;
+}
+
+/* Video grid */
+.videos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+    padding: 1rem;
+}
+.video-card img {
+    width: 100%;
+    border-radius: 10px;
+}
+.video-info {
+    padding-top: 0.5rem;
+}
+.video-info h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #fff;
+}
+.video-info p {
+    color: #aaa;
+    font-size: 0.9rem;
+}
+.meta {
+    font-size: 0.8rem;
+}

@@ -1,0 +1,18 @@
+<template>
+    <lightning-card title="Export Related Records" icon-name="utility:download">
+        <div class="slds-p-around_medium slds-align_absolute-center">
+            <template if:true={isLoading}>
+                <lightning-spinner size="medium" alternative-text="Exporting..."></lightning-spinner>
+                <p class="slds-m-top_small">Exporting related records... please wait.</p>
+            </template>
+
+            <template if:false={isLoading}>
+                <lightning-button
+                    label="Download CSV"
+                    variant="brand"
+                    onclick={handleDownload}>
+                </lightning-button>
+            </template>
+        </div>
+    </lightning-card>
+</template>

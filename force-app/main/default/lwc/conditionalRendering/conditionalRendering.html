@@ -1,0 +1,29 @@
+<template>
+    <!--First card using if:true / if:false-->
+    <lightning-card title="Conditional Rendering (if:true/if:false)" icon-name="custom:custom14">
+        <div class="slds-m-around_medium">
+            <lightning-button label="Show" onclick={showHandler} variant="brand"></lightning-button>
+
+            <template if:true={isVisible}>
+                <div>Welcome to the conditional Rendering example</div>
+            </template>
+            <template if:false ={isVisible}>
+                <div>You can't see the data. Please click on the button.</div>
+            </template>
+        </div>
+    </lightning-card>
+
+    <!-- Second card using lwc:if / lwc:else
+    <lightning-card title="Conditional Rendering (lwc:if/lwc:else)" icon-name="custom:custom14">
+        <div class="slds-m-around_medium">
+            <lightning-button label="Show" onclick={showHandler} variant="brand"></lightning-button>
+
+            <template lwc:if={isVisible}>
+                <div>Welcome to the conditional Rendering example</div>
+            </template>
+            <template lwc:else>
+                <div>You can't see the data. Please click on the button.</div>
+            </template>
+        </div>
+    </lightning-card> -->
+</template>

@@ -1,0 +1,123 @@
+<template>
+  <div class="form-container slds-p-around_medium">
+    <!-- First Row: Name and Email -->
+    <div class="slds-grid slds-wrap slds-gutters">
+      <div class="slds-col slds-size_1-of-2">
+        <div class="slds-form-element">
+          <label class="slds-form-element__label" for="name">Name</label>
+          <div class="slds-form-element__control">
+            <input type="text" id="name" name="name"  placeholder="Placeholder text" onchange={handleInputChange} class="slds-input" />
+          </div>
+          <div class="slds-text-color_error" if:true={errors.name}>{errors.name}</div>
+        </div>
+      </div>
+      <div class="slds-col slds-size_1-of-2">
+        <div class="slds-form-element">
+          <label class="slds-form-element__label" for="email">Email</label>
+          <div class="slds-form-element__control">
+            <input type="text" id="email" name="email" placeholder="Placeholder text"  onchange={handleInputChange} class="slds-input" />
+          </div>
+          <div class="slds-text-color_error" if:true={errors.email}>{errors.email}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Second Row: Phone and Registration Number -->
+    <div class="slds-grid slds-wrap slds-gutters slds-m-top_medium">
+      <div class="slds-col slds-size_1-of-2">
+        <div class="slds-form-element">
+          <label class="slds-form-element__label" for="phone">Phone</label>
+          <div class="slds-form-element__control">
+            <input type="text" id="phone" name="phone" placeholder="Placeholder text" onchange={handleInputChange} class="slds-input" />
+          </div>
+          <div class="slds-text-color_error" if:true={errors.phone}>{errors.phone}</div>
+        </div>
+      </div>
+      <div class="slds-col slds-size_1-of-2">
+        <div class="slds-form-element">
+          <label class="slds-form-element__label" for="registration">Registration Number</label>
+          <div class="slds-form-element__control">
+            <input type="text" id="registration" name="registration" placeholder="Placeholder text"  onchange={handleInputChange} class="slds-input" />
+          </div>
+          <div class="slds-text-color_error" if:true={errors.registration}>{errors.registration}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Third Row: Bio -->
+    <div class="slds-grid slds-wrap slds-gutters slds-m-top_medium">
+      <div class="slds-col slds-size_1-of-1">
+        <div class="slds-form-element">
+          <label class="slds-form-element__label" for="bio">Bio</label>
+          <div class="slds-form-element__control">
+            <textarea id="bio" name="bio" placeholder="Placeholder text"  onchange={handleInputChange} class="slds-textarea"></textarea>
+          </div>
+          <div class="slds-text-color_error" if:true={errors.bio}>{errors.bio}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fourth Row: Gender -->
+    <div class="slds-grid slds-wrap slds-gutters slds-m-top_medium">
+      <div class="slds-col slds-size_1-of-1">
+        <div class="slds-form-element">
+          <label class="slds-form-element__label">Gender</label>
+          <div class="slds-form-element__control">
+            <div class="slds-radio_button-group">
+              <span class="slds-button slds-radio_button">
+                <input type="radio" id="male" name="gender" value="male" onchange={handleInputChange} />
+                <label class="slds-radio_button__label" for="male">
+                  <span class="slds-radio_faux">Male</span>
+                </label>
+              </span>
+              <span class="slds-button slds-radio_button">
+                <input type="radio" id="female" name="gender" value="female" onchange={handleInputChange} />
+                <label class="slds-radio_button__label" for="female">
+                  <span class="slds-radio_faux">Female</span>
+                </label>
+              </span>
+            </div>
+          </div>
+          <div class="slds-text-color_error" if:true={errors.gender}>{errors.gender}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fifth Row: Interests -->
+    <div class="slds-grid slds-wrap slds-gutters slds-m-top_medium">
+      <div class="slds-col slds-size_1-of-1">
+        <div class="slds-form-element">
+          <label class="slds-form-element__label">Interests</label>
+          <div class="slds-form-element__control">
+            <div class="slds-checkbox_button-group">
+              <span class="slds-button slds-checkbox_button">
+                <input type="checkbox" id="coding" name="interests" placeholder="Placeholder text"  value="coding" onchange={handleInputChange} />
+                <label class="slds-checkbox_button__label" for="coding">
+                  <span class="slds-checkbox_faux">Coding</span>
+                </label>
+              </span>
+              <span class="slds-button slds-checkbox_button">
+                <input type="checkbox" id="sports" name="interests" value="sports" onchange={handleInputChange} />
+                <label class="slds-checkbox_button__label" for="sports">
+                  <span class="slds-checkbox_faux">Sports</span>
+                </label>
+              </span>
+              <span class="slds-button slds-checkbox_button">
+                <input type="checkbox" id="music" name="interests" value="music" onchange={handleInputChange} />
+                <label class="slds-checkbox_button__label" for="music">
+                  <span class="slds-checkbox_faux">Music</span>
+                </label>
+              </span>
+            </div>
+          </div>
+          <div class="slds-text-color_error" if:true={errors.interests}>{errors.interests}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Submit Button -->
+    <div class="slds-m-top_large">
+      <button class="slds-button slds-button_brand" onclick={handleSubmit}>Submit</button>
+    </div>
+  </div>
+</template>

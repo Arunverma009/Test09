@@ -1,0 +1,17 @@
+<template>
+    <div class="slds-box custom-wrapper">
+        <h3 class="slds-text-heading_medium">Parent to Child Using Lightning Data Table</h3>
+        <lightning-datatable
+            key-field="id"
+            data={tableData}
+            columns={columns}
+            onsave={handleSave}
+            draft-values={draftValues}
+            hide-checkbox-column="true"
+            editable>
+        </lightning-datatable>
+    </div>
+    <br>
+    <c-child-component rows-data={selectedRows}></c-child-component>
+    <br>
+</template>

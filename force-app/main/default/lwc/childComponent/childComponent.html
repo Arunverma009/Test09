@@ -1,0 +1,16 @@
+<template>
+    <lightning-card title="Rows Updated">
+        <template if:true={rowsData}>
+            <template for:each={rowsData} for:item="row">
+                <div class="slds-p-left_medium" key={row.id}>
+                    <p><strong>ID:</strong> {row.id}</p>
+                    <p><strong>Name:</strong> {row.name}</p>
+                    <p><strong>Email:</strong> {row.email}</p>
+                    <p><strong>Age:</strong> {row.age}</p>
+                    <br>
+                    
+                </div>
+            </template>
+        </template>
+    </lightning-card>
+</template>

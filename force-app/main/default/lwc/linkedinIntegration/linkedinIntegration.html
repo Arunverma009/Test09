@@ -1,0 +1,27 @@
+<template>
+    <lightning-card title="LinkedIn Integration" icon-name="standard:groups">
+        <div class="slds-p-horizontal_medium">
+            <lightning-button label="Connect with LinkedIn" onclick={handleConnect}></lightning-button>
+
+            <template if:true={user}>
+                <div class="slds-m-top_medium">
+                    <template if:true={user.picture}>
+                        <a href={user.picture} target="_blank">
+                            <img src={user.picture} alt="Profile Picture"
+                                style="height:100px; width:100px; border-radius:50%;" />
+                        </a>
+                    </template>
+                    <p><strong>Name:</strong> {user.name}</p>
+                    <p><strong>Email:</strong> {user.email}</p>
+                    <p><strong>Locale:</strong> {user.locale.language}-{user.locale.country}</p>
+                </div>
+            </template>
+
+            <template if:true={error}>
+                <div class="slds-m-top_medium">
+                    <p style="color: red;">Error: {error}</p>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

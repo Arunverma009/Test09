@@ -1,0 +1,41 @@
+<template>
+    <lightning-card title="Editable Accounts Table">
+        <lightning-datatable
+            key-field="Id"
+            data={data}
+            columns={columns}
+            draft-values={draftValues}
+            onrowselection={handleRowSelection}
+            oncellchange={handleCellChange} 
+            suppress-bottom-bar="true">
+        </lightning-datatable>
+
+        <div class="slds-m-top_medium slds-m-left_medium">
+            <lightning-button 
+                label="Submit" 
+                onclick={handleSave} 
+                disabled={disableSubmitButton}>
+            </lightning-button>
+        </div>
+        
+    </lightning-card>
+    <!-- Confirmation Modal -->
+    <template if:true={showModal}>
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+            class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <h2 id="modal-heading-01" class="slds-text-heading_medium">Confirm Update</h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium">
+                    <p>Are you sure you want to update the selected records?</p>
+                </div>
+                <footer class="slds-modal__footer">
+                    <lightning-button variant="neutral" label="Cancel" onclick={cancelUpdate}></lightning-button>
+                    <lightning-button variant="brand" label="Confirm" onclick={confirmUpdate}></lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

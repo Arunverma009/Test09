@@ -1,0 +1,49 @@
+<!-- 
+******************************************************
+* @Name of the LWC: : accountList.html
+* @description      : Component used for Account
+* @Author           : Arun Kumar
+* @Created Date     : 30-01-2025
+******************************************************
+-->
+<template>
+<lightning-card title="Account List " icon-name="standard:account">
+    
+    <!-- Account Data Table Section -->
+    <div class="slds-m-around_medium">
+        <template if:true={accounts}>
+            <lightning-datatable
+                key-field="Id"
+                data={accounts}
+                columns={columns}
+                hide-checkbox-column="true"
+                onrowaction={handleRowAction}>
+            </lightning-datatable>
+        </template>
+
+        <!-- Error Message Section -->
+        <template if:true={error}>
+            <p style="color: red;">{error}</p>
+        </template>
+    </div>
+
+    <!-- Pagination Controls Section -->
+    <div class="slds-m-around_medium slds-align_absolute-center">
+        <lightning-button 
+            label="Previous" 
+            onclick={handlePrevPage} 
+            disabled={isPrevDisabled}
+            class="slds-m-right_small">
+        </lightning-button>
+
+        <span>Page {pageNumber} of {totalPages}</span>
+
+        <lightning-button 
+            label="Next" 
+            onclick={handleNextPage} 
+            disabled={isNextDisabled}
+            class="slds-m-left_small">
+        </lightning-button>
+    </div>
+</lightning-card>
+</template>

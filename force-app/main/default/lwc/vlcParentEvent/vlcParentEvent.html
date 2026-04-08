@@ -1,0 +1,9 @@
+<template>
+    <lightning-card title="VLC Player">
+        <div class="slds-m-around_medium">
+            <div> Volume:{vol}{message}</div>
+            <c-vlc-custom-event onincrease={handleIncrease} ondecrease={handleDecrease}></c-vlc-custom-event>
+        </div>
+    </lightning-card>
+    
+</template>

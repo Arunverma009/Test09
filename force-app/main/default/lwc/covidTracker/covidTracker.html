@@ -1,0 +1,34 @@
+<template>
+  <lightning-card title="COVID‑19 Daily Stats" icon-name="standard:sossession">
+    <div class="slds-m-around_medium">
+      <lightning-button 
+        label="Covid Details"
+        onclick={handleFetchData} 
+        variant="brand"
+        class="slds-p-bottom_small slds-p-left_medium slds-m-left_large">
+      </lightning-button>
+      </div>
+  
+      <template if:true={isLoading}>
+        <lightning-spinner alternative-text="Loading COVID data..." size="large"></lightning-spinner>
+      </template>
+      
+      <template if:true={dataList}>
+        <lightning-datatable
+          key-field="date"
+          data={dataList}
+          columns={column}
+          hide-checkbox-column="true">
+        </lightning-datatable>
+      </template>
+      
+      <template if:true={error}>
+        <div class="slds-text-color_error slds-m-top_small">
+          <lightning-icon icon-name="utility:error" size="small" class="slds-m-right_x-small"></lightning-icon>
+          {error}
+        </div>
+      </template>
+    
+  </lightning-card>
+
+</template>

@@ -1,0 +1,21 @@
+<template>
+    <template if:true={picklistFieldsWithValues}>
+        <template for:each={picklistFieldsWithValues} for:item="picklistField">
+            <div key={picklistField.fieldName} class="picklist-container">
+                <h3>{picklistField.fieldName}</h3>
+                <lightning-dual-listbox
+                    name={picklistField.fieldName}
+                    label="Select Values"
+                    source-label="Available"
+                    selected-label="Selected"
+                    options={picklistField.options}
+                    onchange={handlePicklistChange}
+                ></lightning-dual-listbox>
+            </div>
+        </template>
+    </template>
+
+    <template if:true={error}>
+        <div class="slds-text-color_error" role="alert">{error}</div>
+    </template>
+</template>

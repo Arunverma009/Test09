@@ -1,0 +1,33 @@
+<template>
+    <lightning-card title={cardTitle} icon-name="custom:custom63">
+        <div class="slds-p-around_medium">
+            <!-- Related Object Selection -->
+            <lightning-dual-listbox
+                name="relatedObjects"
+                label="Select Related Objects"
+                source-label="Available Objects"
+                selected-label="Selected Objects"
+                field-level-help="Choose one or more related objects to download with all fields."
+                options={availableObjects}
+                value={selectedObjects}
+                onchange={handleObjectChange}>
+            </lightning-dual-listbox>
+            
+            <!-- Loading Spinner -->
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Loading related data..."></lightning-spinner>
+            </template>
+            
+            <!-- Download Button -->
+            <div class="slds-m-top_medium">
+                <lightning-button 
+                    variant="brand"
+                    label="Download CSV"
+                    title="Download CSV with All Fields"
+                    onclick={downloadCSV}
+                    disabled={isDownloadDisabled}>
+                </lightning-button>
+            </div>
+        </div>
+    </lightning-card>
+</template>

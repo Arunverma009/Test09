@@ -1,0 +1,118 @@
+<template>
+  <div class="slds-m-around_medium">
+    <!-- Header -->
+
+      <div class="slds-card__header slds-grid slds-grid_align-spread">
+        <div>
+          <h1 class="slds-text-heading_medium">My Clients</h1>
+          <p class="slds-text-body_regular">
+            Please continue any account onboarding application or start a new application.
+          </p>
+        </div>
+        <div class="slds-grid slds-grid_align-start">
+          <lightning-button label="Add Application" icon-name="utility:add" variant="neutral" onclick={handleAddApplication}></lightning-button>
+        </div>
+      </div>
+
+    <!-- Status Boxes -->
+    <div class="slds-grid slds-wrap status-boxes">
+      <!-- All Accounts -->
+      <div class="slds-size_1-of-1 slds-medium-size_1-of-4 slds-p-around_medium status-box">
+        <div class="slds-card">
+          <div class="slds-badge all-accounts-badge">All Accounts</div>
+          <div class="slds-card__body slds-text-align_center">
+            <h2 class="slds-text-heading_medium">{allAccounts}</h2>
+            <p>Since 1 January 2023</p>
+          </div>
+        </div>
+      </div>
+      <!-- Similar structure for other boxes -->
+      <!-- In Progress -->
+      <div class="slds-size_1-of-1 slds-medium-size_1-of-4 slds-p-around_medium status-box">
+        <div class="slds-card">
+          <div class="slds-badge in-progress-badge">In Progress</div>
+          <div class="slds-card__body slds-text-align_center">
+            <h2 class="slds-text-heading_medium">{inProgress}</h2>
+            <p>Since 5 October 2023</p>
+          </div>
+        </div>
+      </div>
+      <!-- Approved -->
+      <div class="slds-size_1-of-1 slds-medium-size_1-of-4 slds-p-around_medium status-box">
+        <div class="slds-card">
+          <div class="slds-badge approved-badge">Approved</div>
+          <div class="slds-card__body slds-text-align_center">
+            <h2 class="slds-text-heading_medium">{approved}</h2>
+            <p>Since 10 August 2023</p>
+          </div>
+        </div>
+      </div>
+      <!-- Declined -->
+      <div class="slds-size_1-of-1 slds-medium-size_1-of-4 slds-p-around_medium status-box">
+        <div class="slds-card">
+          <div class="slds-badge declined-badge">Declined</div>
+          <div class="slds-card__body slds-text-align_center">
+            <h2 class="slds-text-heading_medium">{declined}</h2>
+            <p>Since 1 August 2023</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Lightning Tabs -->
+    <lightning-tabset>
+      <lightning-tab label="All Accounts" data-id="allAccounts" onactive={handleTabChange}>
+        <div class="slds-m-around_medium">
+          <p>{allAccounts} Applications in total</p>
+          <lightning-button label="Filter" icon-name="utility:filter" variant="neutral" style="float: right;" onclick={handleFilter}></lightning-button>
+        </div>
+      </lightning-tab>
+      <lightning-tab label="In Progress" data-id="inProgress" onactive={handleTabChange}>
+        <div class="slds-m-around_medium">
+          <p>{inProgress} Applications in total</p>
+          <lightning-button label="Filter" icon-name="utility:filter" variant="neutral" style="float: right;" onclick={handleFilter}></lightning-button>
+        </div>
+      </lightning-tab>
+      <lightning-tab label="Approved" data-id="approved" onactive={handleTabChange}>
+        <div class="slds-m-around_medium">
+          <p>{approved} Applications in total</p>
+          <lightning-button label="Filter" icon-name="utility:filter" variant="neutral" style="float: right;" onclick={handleFilter}></lightning-button>
+        </div>
+      </lightning-tab>
+      <lightning-tab label="Declined" data-id="declined" onactive={handleTabChange}>
+        <div class="slds-m-around_medium">
+          <p>{declined} Applications in total</p>
+          <lightning-button label="Filter" icon-name="utility:filter" variant="neutral" style="float: right;" onclick={handleFilter}></lightning-button>
+        </div>
+      </lightning-tab>
+    </lightning-tabset>
+
+
+    <!-- Data Table -->
+    <div class="slds-m-top_medium">
+      <lightning-datatable
+        key-field="Id"
+        data={updatePaginatedAccounts}
+        columns={columns}
+        hide-checkbox-column
+        onrowaction={handleRowAction}>
+      </lightning-datatable>
+    </div>
+
+    <!-- Pagination Controls -->
+    <div class="pagination-controls slds-m-top_medium slds-text-align_center">
+      <lightning-button
+        label="Previous"
+        variant="neutral"
+        onclick={handlePreviousPage}
+        disabled={isFirstPage}>
+      </lightning-button>
+      <span class="pagination-info">Page {currentPage} of {totalPages}</span>
+      <lightning-button
+        label="Next"
+        variant="neutral"
+        onclick={handleNextPage}
+        disabled={isLastPage}>
+      </lightning-button>
+    </div>
+  </div>
+</template>

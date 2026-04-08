@@ -1,0 +1,119 @@
+<template>
+    <!-- Initial Popup -->
+    <template if:true={showPopup}>
+        <template if:false={showManualScreen}>
+            <section class="slds-modal slds-fade-in-open" role="dialog">
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header">
+                        <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                                title="Close"
+                                onclick={handleClose}>
+                            <lightning-icon icon-name="utility:close"
+                                          alternative-text="close"
+                                          size="small">
+                            </lightning-icon>
+                            <span class="slds-assistive-text">Close</span>
+                        </button>
+                        <h2 class="slds-modal__title slds-hyphenate">Product Type Confirmation</h2>
+                    </header>
+ 
+                    <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                        <p class="slds-m-top_small">Is this Hardware?</p>
+                       
+                        <!-- Spinner for Yes/No button clicks -->
+                        <template if:true={isLoading}>
+                            <div class="slds-align_absolute-center slds-m-top_medium">
+                                <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+                            </div>
+                        </template>
+                    </div>
+ 
+                    <footer class="slds-modal__footer">
+                        <lightning-button
+                            label="Yes"
+                            variant="brand"
+                            onclick={handleYes}
+                            disabled={isLoading}>
+                        </lightning-button>
+                        <lightning-button
+                            label="No"
+                            variant="neutral"
+                            class="slds-m-left_small"
+                            onclick={handleNo}
+                            disabled={isLoading}>
+                        </lightning-button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+ 
+        <!-- Manual Selection Screen (in same modal) -->
+        <template if:true={showManualScreen}>
+            <section class="slds-modal slds-fade-in-open" role="dialog">
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header">
+                        <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                                title="Close"
+                                onclick={handleClose}>
+                            <lightning-icon icon-name="utility:close"
+                                          alternative-text="close"
+                                          size="small">
+                            </lightning-icon>
+                            <span class="slds-assistive-text">Close</span>
+                        </button>
+                        <h2 class="slds-modal__title slds-hyphenate">Select Product Type</h2>
+                    </header>
+ 
+                    <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-2">
+                        <p class="slds-m-bottom_medium">Please select the Product Type for each product:</p>
+ 
+                        <template for:each={products} for:item="prod">
+                            <div key={prod.productId} class="slds-grid slds-gutters slds-p-vertical_small">
+                                <div class="slds-col slds-size_1-of-2 slds-p-top_x-large">
+                                    <strong>{prod.productName}</strong>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2">
+                                    <lightning-combobox
+                                        name="productType"
+                                        data-id={prod.productId}
+                                        value={prod.productType}
+                                        options={productTypeOptions}
+                                        placeholder="Select Product Type"
+                                        onchange={handleTypeChange}
+                                        required
+                                        disabled={isLoading}>
+                                    </lightning-combobox>
+                                </div>
+                            </div>
+                        </template>
+                       
+                        <!-- Spinner for Save button click -->
+                        <template if:true={isLoading}>
+                            <div class="slds-align_absolute-center slds-m-top_medium">
+                                <lightning-spinner alternative-text="Saving" size="medium"></lightning-spinner>
+                            </div>
+                        </template>
+                    </div>
+ 
+                    <footer class="slds-modal__footer">
+                        <lightning-button
+                            label="Cancel"
+                            onclick={handleCancel}
+                            disabled={isLoading}>
+                        </lightning-button>
+                        <lightning-button
+                            label="Save"
+                            variant="brand"
+                            class="slds-m-left_small"
+                            onclick={handleSave}
+                            disabled={isLoading}>
+                        </lightning-button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+    </template>
+ 
+</template>

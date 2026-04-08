@@ -1,0 +1,108 @@
+<template>
+    <!-- Initial Confirmation Popup: "Is this Hardware?" -->
+    <template if:true={showInitialPrompt}>
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <h1 class="header">Please Confirm!</h1>
+                </header>
+                
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                    <p class="content">Is this Hardware?</p>
+                </div>
+                
+                <footer class="slds-modal__footer">
+                    <lightning-button 
+                        variant="brand" 
+                        label="Yes" 
+                        title="yes" 
+                        class="slds-m-right_small" 
+                        onclick={handleYesClick}
+                        disabled={isLoading}>
+                    </lightning-button>
+                    <lightning-button 
+                        variant="destructive" 
+                        label="No" 
+                        title="no" 
+                        onclick={handleNoClick}
+                        disabled={isLoading}>
+                    </lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+    <!-- Manual Product Type Selection Modal -->
+    <template if:true={showProductTypeForm}>
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-02" aria-modal="true" aria-describedby="modal-content-id-2" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <h1 class="header">Select Product Type</h1>
+                </header>
+                
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-2">
+                    <p class="content">Please select a Product Type for each quote line item:</p>
+                    
+                    <div class="product-type-form">
+                        <template for:each={quoteLineItems} for:item="lineItem">
+                            <div key={lineItem.id} class="slds-form-element slds-m-bottom_medium">
+                                <label class="slds-form-element__label">
+                                    <span class="slds-required">*</span>
+                                    {lineItem.description}
+                                </label>
+                                <div class="slds-form-element__control">
+                                    <lightning-combobox
+                                        name={lineItem.id}
+                                        label="Product Type"
+                                        value={lineItem.productType}
+                                        options={productTypeOptions}
+                                        onchange={handleProductTypeChange}
+                                        placeholder="Select Product Type"
+                                        disabled={isLoading}>
+                                    </lightning-combobox>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+
+                    <template if:true={validationError}>
+                        <div class="slds-notify slds-notify_alert slds-alert_error slds-m-top_medium" role="alert">
+                            <span class="slds-assistive-text">error</span>
+                            <h2 class="slds-notify__heading slds-text-heading_small">{validationError}</h2>
+                        </div>
+                    </template>
+                </div>
+                
+                <footer class="slds-modal__footer">
+                    <lightning-button 
+                        variant="neutral" 
+                        label="Cancel" 
+                        title="cancel" 
+                        class="slds-m-right_small" 
+                        onclick={handleCancel}
+                        disabled={isLoading}>
+                    </lightning-button>
+                    <lightning-button 
+                        variant="brand" 
+                        label="Submit" 
+                        title="submit" 
+                        onclick={handleSubmitProductTypes}
+                        disabled={isLoading}>
+                    </lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+    <!-- Loading Spinner -->
+    <template if:true={isLoading}>
+        <div class="slds-spinner_container">
+            <lightning-spinner 
+                alternative-text="Loading" 
+                size="medium">
+            </lightning-spinner>
+        </div>
+    </template>
+</template>

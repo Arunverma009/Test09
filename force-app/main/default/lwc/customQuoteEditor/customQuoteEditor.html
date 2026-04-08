@@ -1,0 +1,229 @@
+<template>
+ 
+    <!-- ================= MAIN CARD ================= -->
+ 
+    <lightning-card title="Custom Quote" icon-name="standard:quotes">
+ 
+        <!-- ================= HEADER ACTIONS ================= -->
+        <div class="slds-grid slds-wrap slds-p-around_small">
+ 
+            <div class="slds-col slds-size_1-of-2"></div>
+ 
+            <!-- ACTION BUTTON BAR -->
+            <div class="slds-col slds-size_1-of-2 slds-text-align_right">
+ 
+                <lightning-button
+                    label="Search Products"
+                    icon-name="utility:search"
+                    icon-position="left"
+                    onclick={handleAddAssets}
+                    class="slds-m-left_small">
+                </lightning-button>
+ 
+                <lightning-button
+                    label="Bulk Delete"
+                    variant="destructive"
+                    icon-name="utility:delete"
+                    icon-position="left"
+                    onclick={handleBulkDelete}
+                    class="slds-m-left_small">
+                </lightning-button>
+ 
+                <lightning-button
+                    label="Group"
+                    icon-name="utility:add"
+                    icon-position="left"
+                    onclick={handleOpenGroupModal}
+                    class="slds-m-left_small">
+                </lightning-button>
+ 
+                <lightning-button
+                    label="Ungroup"
+                    icon-name="utility:remove"
+                    icon-position="left"
+                    onclick={handleUngroup}
+                    class="slds-m-left_small">
+                </lightning-button>
+ 
+                <lightning-button
+                    variant="brand"
+                    label="Reprice All"
+                    icon-name="utility:refresh"
+                    icon-position="left"
+                    onclick={handleRepriceAll}
+                    class="slds-m-left_small">
+                </lightning-button>
+ 
+            </div>
+        </div>
+ 
+        <!-- ================= TABLE ================= -->
+ 
+        <template if:false={isLoading}>
+ 
+            <div
+                class="slds-scrollable"
+                style="max-height:65vh; width:100%;"
+                tabindex="0">
+ 
+                <!-- Force overflow for horizontal scroll -->
+                <div style="min-width:1900px;">
+ 
+                    <lightning-datatable
+                        key-field="Id"
+                        data={quoteLines}
+                        columns={columns}
+                        draft-values={draftValues}
+                        onsave={handleSave}
+                        onrowselection={handleRowSelection}
+                        onrowaction={handleRowAction}
+                        show-row-number-column>
+                    </lightning-datatable>
+ 
+                </div>
+ 
+            </div>
+ 
+        </template>
+ 
+        <!-- ================= LOADING ================= -->
+ 
+        <template if:true={isLoading}>
+            <div class="slds-is-relative slds-p-around_medium">
+                <lightning-spinner size="medium"></lightning-spinner>
+            </div>
+        </template>
+ 
+    </lightning-card>
+ 
+    <!-- ================= ADD PRODUCT MODAL ================= -->
+ 
+    <template if:true={showAddProductModal}>
+ 
+        <section role="dialog" class="slds-modal slds-fade-in-open">
+ 
+            <div class="slds-modal__container">
+ 
+                <header class="slds-modal__header">
+                    <h2 class="slds-text-heading_medium">Add Products</h2>
+                </header>
+ 
+                <div class="slds-modal__content slds-p-around_medium">
+ 
+                    <lightning-input
+                        type="search"
+                        label="Search Products"
+                        onchange={handleProductSearch}>
+                    </lightning-input>
+ 
+                    <div
+                        class="slds-scrollable"
+                        style="height:20rem; width:100%;"
+                        tabindex="0">
+ 
+                        <div style="min-width:1900px;">
+ 
+                            <lightning-datatable
+                                key-field="Id"
+                                data={availableProducts}
+                                columns={productColumns}
+                                onrowselection={handleProductRowSelect}
+                                show-row-number-column>
+                            </lightning-datatable>
+ 
+                        </div>
+ 
+                    </div>
+ 
+                </div>
+ 
+                <footer class="slds-modal__footer">
+ 
+                    <lightning-button
+                        label="Cancel"
+                        icon-name="utility:close"
+                        onclick={closeProductModal}>
+                    </lightning-button>
+ 
+                    <lightning-button
+                        variant="brand"
+                        label="Add Selected"
+                        icon-name="utility:add"
+                        icon-position="left"
+                        onclick={handleAddSelectedProducts}>
+                    </lightning-button>
+ 
+                </footer>
+ 
+            </div>
+ 
+        </section>
+ 
+        <div class="slds-backdrop slds-backdrop_open"></div>
+ 
+    </template>
+ 
+    <!-- ================= GROUP MODAL ================= -->
+ 
+    <template if:true={showGroupModal}>
+ 
+        <section role="dialog" class="slds-modal slds-fade-in-open">
+ 
+            <div class="slds-modal__container">
+ 
+                <header class="slds-modal__header">
+                    <h2 class="slds-text-heading_medium">Manage Group</h2>
+                </header>
+ 
+                <div class="slds-modal__content slds-p-around_medium">
+ 
+                    <lightning-input
+                        label="New Group Name"
+                        value={newGroupName}
+                        onchange={handleGroupNameChange}>
+                    </lightning-input>
+ 
+                    <lightning-combobox
+                        class="slds-m-top_medium"
+                        label="Move To Existing Group"
+                        options={availableGroups}
+                        value={selectedExistingGroupId}
+                        onchange={handleExistingGroupChange}>
+                    </lightning-combobox>
+ 
+                </div>
+ 
+                <footer class="slds-modal__footer">
+ 
+                    <lightning-button
+                        label="Cancel"
+                        icon-name="utility:close"
+                        onclick={closeGroupModal}>
+                    </lightning-button>
+ 
+                    <lightning-button
+                        label="Move To Group"
+                        class="slds-m-left_small"
+                        onclick={handleMoveToGroup}>
+                    </lightning-button>
+ 
+                    <lightning-button
+                        variant="brand"
+                        label="Create Group"
+                        icon-name="utility:groups"
+                        icon-position="left"
+                        class="slds-m-left_small"
+                        onclick={createCustomGroup}>
+                    </lightning-button>
+ 
+                </footer>
+ 
+            </div>
+ 
+        </section>
+ 
+        <div class="slds-backdrop slds-backdrop_open"></div>
+ 
+    </template>
+ 
+</template>

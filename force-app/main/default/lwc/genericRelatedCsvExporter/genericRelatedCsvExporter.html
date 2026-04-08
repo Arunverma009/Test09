@@ -1,0 +1,15 @@
+<template>
+    <lightning-card title="Exporting Related Records" icon-name="utility:download">
+        <template if:true={isLoading}>
+            <div class="slds-p-around_medium slds-align_absolute-center">
+                <lightning-spinner size="medium" alternative-text="Exporting..."></lightning-spinner>
+                <p class="slds-m-top_small">Exporting related records... please wait.</p>
+            </div>
+        </template>
+        <template if:false={isLoading}>
+            <div class="slds-p-around_medium slds-text-align_center">
+                <p>Export completed. Redirecting back...</p>
+            </div>
+        </template>
+    </lightning-card>
+</template>

@@ -1,0 +1,1 @@
+public class NewClass { public static void hello() { System.debug('Updated!'); } }

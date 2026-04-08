@@ -1,0 +1,110 @@
+<template>
+    <lightning-card title="Salesforce Integration with Post Office" icon-name="utility:location">
+        <div class="slds-p-around_medium slds-p-top_medium">
+
+            <lightning-tabset active-tab-value={activeTab}>
+
+                <lightning-tab label="By Pincode" value="pincode" onactive={handleTabChange}>
+                    <div class="slds-grid slds-wrap slds-gutters">
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_2-of-3">
+                            <lightning-input label="Enter Pincode" value={pincode} onchange={handlePincodeChange}
+                                onclick={handleClick} placeholder="Enter 6-digit pincode" max-length="6"
+                                pattern="[0-9]{6}" message-when-pattern-mismatch="Please enter a valid 6-digit pincode">
+                            </lightning-input>
+                        </div>
+                        <div
+                            class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 slds-align-middle slds-m-top_small slds-medium-m-top_none">
+                            <lightning-button label="Search" onclick={searchPincode} disabled={isLoading}
+                                variant="brand">
+                            </lightning-button>
+                        </div>
+                    </div>
+                </lightning-tab>
+
+                <lightning-tab label="By Post Office Name" value="postoffice" onactive={handleTabChange}>
+                    <div class="slds-grid slds-wrap slds-gutters">
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_2-of-3">
+                            <lightning-input label="Enter Post Office Name" value={postOfficeName}
+                                onchange={handlePostOfficeChange} onclick={handleClick} max-length="20"
+                                pattern="[A-Za-z\s]{1,20}"
+                                message-when-pattern-mismatch="Please enter a valid post office name (1-20 characters)"
+                                placeholder="e.g. New Delhi">
+                            </lightning-input>
+                        </div>
+                        <div
+                            class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 slds-align-middle slds-m-top_small slds-medium-m-top_none">
+                            <lightning-button label="Search" onclick={searchPostOffice} disabled={isLoading}
+                                variant="brand">
+                            </lightning-button>
+                        </div>
+                    </div>
+                </lightning-tab>
+
+            </lightning-tabset>
+
+            <!-- Loading Spinner -->
+            <template if:true={isLoading}>
+                <div class="slds-m-top_medium">
+                    <lightning-spinner alternative-text="Loading..."></lightning-spinner>
+                </div>
+            </template>
+
+            <template if:true={locationData}>
+                <template if:true={locationData.length}>
+                    <div class="slds-m-top_medium">
+
+                        <h3 class="slds-text-heading_small slds-m-bottom_small slds-p-left_medium">Location Details:
+                        </h3>
+                        <div class="slds-scrollable_x slds-p-horizontal_medium">
+                            <table
+                                class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_col-bordered">
+                                <thead>
+                                    <tr>
+                                        <th>Post Office</th>
+                                        <th>District</th>
+                                        <th>State</th>
+                                        <th>Division</th>
+                                        <th>Region</th>
+                                        <th>Circle</th>
+                                        <th>Branch Type</th>
+                                        <th>Delivery Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <template for:each={filteredData} for:item="location">
+                                        <tr key={location.Name}>
+                                            <td>{location.Name}</td>
+                                            <td>{location.District}</td>
+                                            <td>{location.State}</td>
+                                            <td>{location.Division}</td>
+                                            <td>{location.Region}</td>
+                                            <td>{location.Circle}</td>
+                                            <td>{location.BranchType}</td>
+                                            <td>{location.DeliveryStatus}</td>
+                                        </tr>
+                                    </template>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="slds-m-top_small slds-text-align_center">
+                        <lightning-button variant="neutral" label="Previous" onclick={handlePrev}
+                            disabled={isPrevDisabled} class="slds-m-right_small"></lightning-button>
+                        <span>Page {page} of {totalPages}</span>
+                        <lightning-button variant="neutral" label="Next" onclick={handleNext} disabled={isNextDisabled}
+                            class="slds-m-left_small"></lightning-button>
+                    </div>
+                </template>
+            </template>
+
+            <template if:true={error}>
+                <div class="slds-m-top_medium">
+                    <div class="slds-notify slds-notify_alert slds-theme_alert-texture slds-theme_error" role="alert">
+                        <span class="slds-assistive-text">Error</span>
+                        <h2>{error}</h2>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

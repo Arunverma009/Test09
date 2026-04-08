@@ -1,0 +1,99 @@
+<template>
+    <!--Header-->
+    <div class="slds-modal__header slds-text-heading_large slds-p-around_medium">
+        Add Multiple Contacts
+    </div>
+
+    <!--Table Section with Padding-->
+    <div class="slds-text-title_bold slds-p-around_medium">
+        <table class="slds-table slds-table_cell-buffer">
+            <thead>
+                <tr>
+                    <th scope="col">FirstName</th>
+                    <th scope="col">LastName<span class="slds-text-color_destructive">*</span></th>
+                    <th scope="col">Email</th>
+                    <th scope="col">Gender</th>
+                    <th scope="col">
+                        <lightning-button 
+                            icon 
+                            icon-name="utility:add" 
+                            title="Add New Contact" 
+                            class="slds-m-left_xx-small" 
+                            onclick={addNewClickHandler}>
+                        </lightning-button>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <template for:each={contacts} for:item="contact">
+                    <tr key={contact.tempId}>
+                        <td>
+                            <lightning-input 
+                                label="FirstName" 
+                                variant="label-hidden" 
+                                data-temp-id={contact.tempId} 
+                                name="FirstName" 
+                                type="text" 
+                                placeholder="Enter First Name" 
+                                value={contact.FirstName}
+                                onblur={elementChangeHandler}>
+                            </lightning-input>
+                        </td>
+                        <td>
+                            <lightning-input 
+                                label="LastName" 
+                                variant="label-hidden" 
+                                data-temp-id={contact.tempId}
+                                name="LastName" 
+                                type="text" 
+                                placeholder="Enter Last Name" 
+                                value={contact.LastName}
+                                onblur={elementChangeHandler}
+                                required="true">
+                            </lightning-input>
+                        </td>
+                        <td>
+                            <lightning-input 
+                                label="Email" 
+                                variant="label-hidden" 
+                                data-temp-id={contact.tempId}
+                                name="Email" 
+                                type="email" 
+                                placeholder="Enter Email" 
+                                value={contact.Email}
+                                onblur={elementChangeHandler}>
+                            </lightning-input>
+                        </td>
+                        <td>
+                            <lightning-combobox 
+                                label="Gender" 
+                                variant="label-hidden" 
+                                data-temp-id={contact.tempId}
+                                name="GenderIdentity"
+                                placeholder="Select Gender" 
+                                options={genderOptions}
+                                value={contact.GenderIdentity}
+                                onchange={genderChangeHandler}>
+                            </lightning-combobox>
+                        </td> 
+                        <td>
+                            <lightning-button 
+                                icon 
+                                icon-name="utility:delete" 
+                                title="Delete Contact" 
+                                class="slds-m-left_xx-small" 
+                                onclick={deleteClickHandler} 
+                                data-temp-id={contact.tempId}>
+                            </lightning-button>
+                        </td>
+                    </tr>
+                </template>
+            </tbody>
+        </table>
+    </div>
+
+    <!--Footer with Padding-->
+    <div class="slds-modal__footer slds-text-align_right slds-p-around_medium">
+        <lightning-button label="Submit" variant="brand" onclick={handleClick}></lightning-button>
+    </div>
+</template>

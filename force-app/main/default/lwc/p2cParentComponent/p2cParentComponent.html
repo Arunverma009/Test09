@@ -1,0 +1,18 @@
+<template>
+    <c-p2c-alert-component message="Hi I am Child component" card-heading="Parent to child primitive communication" number=" 20 "  is-visible ></c-p2c-alert-component>
+    <div class="slds-m-bottom_medium">
+     <c-p2c-carousel-component images={images}></c-p2c-carousel-component>
+    </div>
+    Example Passing data to child on action at Parent 
+    <lightning-card title="Parent to child passimg data on click of parent">
+        <div class="slds-m-around_medium">
+            <lightning-input type="number" onkeyup={handleKey}  value={percentage} label="Percentage" >          
+            </lightning-input>
+            <c-p2c-progess-component progess-value={percentage}></c-p2c-progess-component>
+        </div>
+    </lightning-card>
+     <!-- Calling child method from Parent-->
+    <div class="slds-m-medium_around">
+         <c-p2c-slider-component></c-p2c-slider-component>
+    </div>
+</template>

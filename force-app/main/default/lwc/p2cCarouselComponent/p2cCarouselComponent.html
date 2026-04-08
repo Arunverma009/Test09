@@ -1,0 +1,14 @@
+<template>
+    <lightning-card title="Parent to Child NON Primitive ">
+        <div class="slds-m-around_medium">
+            <lightning-carousel disable-auto-scroll>
+                <template for:each={images} for:item="image">
+                    <lightning-carousel-image key={image.src} src={image.src} header={image.header}
+                        description={image.description} alternative-text={image.alternativeText} href={image.href}>
+                    </lightning-carousel-image>
+                </template>
+            </lightning-carousel>
+        </div>
+    </lightning-card>
+
+</template>

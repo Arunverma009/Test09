@@ -1,0 +1,6 @@
+.hover-button {
+    background-color:aqua;
+}
+.hover-button:hover {
+    background-color: red;
+}

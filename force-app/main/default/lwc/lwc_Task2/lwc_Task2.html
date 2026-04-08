@@ -1,0 +1,48 @@
+<template>
+        <lightning-card title="Account Form">
+            <div class="slds-p-around_medium">
+                <lightning-input
+                    label="Account Name"
+                    value={accountData.name}
+                    name="name"
+                    onchange={handleInputChange}
+                    required
+                    type="text"
+                    minlength="4"
+                    maxlength="15"
+                ></lightning-input>
+    
+                <lightning-input
+                    label="Account Number"
+                    name="accountNumber"
+                    value={accountData.accountNumber}
+                    onchange={handleInputChange}
+                    type="number"
+                    required
+                    max="99999"
+                ></lightning-input>
+    
+                <lightning-textarea
+                    label="Billing Address"
+                    value={accountData.billingAddress}
+                    name="billingAddress"
+                    onchange={handleInputChange}
+                ></lightning-textarea>
+    
+                <lightning-textarea
+                    label="Description"
+                    name="description"
+                    value={accountData.description}
+                    onchange={handleInputChange}
+                ></lightning-textarea>
+    
+                <lightning-button
+                    label="Submit"
+                    onclick={handleSubmit}
+                    class="slds-m-top_medium"
+                    variant="brand"
+                ></lightning-button>
+            </div>
+        </lightning-card>
+    
+</template>

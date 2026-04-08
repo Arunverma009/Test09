@@ -1,0 +1,74 @@
+<template>
+    <div class="youtube-page">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-item slds-p-around_small">
+                <lightning-icon icon-name="utility:home" size="small" alternative-text="Home"></lightning-icon>
+                <span>Home</span>
+            </div>
+            <div class="sidebar-item slds-p-around_small">
+                <lightning-icon icon-name="utility:video" size="small" alternative-text="Subscriptions"></lightning-icon>
+                <span>Subscriptions</span>
+            </div>
+            <div class="sidebar-item slds-p-around_small">
+                <lightning-icon icon-name="utility:library" size="small" alternative-text="Library"></lightning-icon>
+                <span>Library</span>
+            </div>
+        </aside>
+
+        <!-- Main content -->
+        <div class="main-content">
+            <!-- Header -->
+            <header class="header slds-p-around_small">
+                <div class="logo-section">
+                    <img src="https://www.gstatic.com/youtube/img/branding/youtubelogo/svg/youtubelogo.svg" alt="YouTube" class="youtube-logo" />
+                </div>
+                <div class="search-bar">
+                    <lightning-input class="search-input" type="search" placeholder="Search"></lightning-input>
+                    <lightning-button-icon icon-name="utility:search" class="search-button" alternative-text="Search"></lightning-button-icon>
+                </div>
+                <div class="profile-icon">
+                    <lightning-icon icon-name="utility:user" size="medium" alternative-text="Profile"></lightning-icon>
+                </div>
+            </header>
+
+            <!-- Tags Row -->
+            <div class="tags-row">
+                <span class="tag selected">All</span>
+                <span class="tag">Music</span>
+                <span class="tag">Gaming</span>
+                <span class="tag">News</span>
+                <span class="tag">AI</span>
+                <span class="tag">Movies</span>
+                <span class="tag">Mixes</span>
+            </div>
+
+            <!-- Shorts Section -->
+            <section class="shorts">
+                <h2>Shorts</h2>
+                <div class="shorts-container">
+                    <template for:each={shorts} for:item="short">
+                        <div key={short.id} class="short-card">
+                            <img src={short.thumbnail} alt={short.title} />
+                            <span class="short-title">{short.title}</span>
+                        </div>
+                    </template>
+                </div>
+            </section>
+
+            <!-- Videos Section -->
+            <section class="videos">
+                <template for:each={videos} for:item="video">
+                    <div key={video.id} class="video-card">
+                        <img src={video.thumbnail} alt={video.title} />
+                        <div class="video-info">
+                            <h3>{video.title}</h3>
+                            <p>{video.channel}</p>
+                            <p class="meta">{video.views} • {video.timeAgo}</p>
+                        </div>
+                    </div>
+                </template>
+            </section>
+        </div>
+    </div>
+</template>

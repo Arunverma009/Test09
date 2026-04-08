@@ -1,0 +1,56 @@
+/* Custom Styling for Status Badges */
+.status-box .slds-badge {
+    position: absolute;
+    top: -12px;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    padding: 0.2rem 0.5rem;
+  }
+  
+  .all-accounts-badge {
+    background-color: #0070d2;
+    color: #ffffff;
+  }
+  
+  .in-progress-badge {
+    background-color: #93ddeb;
+    color: #ffffff;
+  }
+  
+  .approved-badge {
+    background-color: #58cf3a;
+    color: #ffffff;
+  }
+  
+  .declined-badge {
+    background-color: #a03434;
+    color: #ffffff;
+  }
+  
+  /* Responsive Layout */
+  @media screen and (max-width: 768px) {
+    .status-box {
+      flex: 1 1 100%; /* Full width for smaller screens */
+    }
+  
+    .pagination-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+  
+    .pagination-info {
+      margin: 0.5rem 0;
+    }
+  }
+  
+  @media screen and (max-width: 480px) {
+    .slds-card__header {
+      flex-direction: column;
+      text-align: center;
+    }
+  
+    .slds-card__header h1 {
+      margin-bottom: 1rem;
+    }
+  }
