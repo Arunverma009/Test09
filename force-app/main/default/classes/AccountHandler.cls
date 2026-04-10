@@ -457,5 +457,33 @@ public class AccountHandler {
       }
 
      }
+     public static void restrictAccount(Map<Id, Account> newAccount, Map<Id, Account> oldAccount) {
     
+    if (newAccount != null && oldAccount != null) {
+        
+        for (Account acc : newAccount.values()) {
+            
+            Account oldRecords = oldAccount.get(acc.Id); // moved outside
+            
+            if (oldRecords != null && 
+                oldRecords.LastModifiedDate.addHours(1) > System.now()) {
+                
+                acc.addError('You cannot update account within 1 hour of last update');
+            }
+        }    
+        
+    }
+   
+}
+
+public static void presentActiveCheck(Map<Id,Account> newMap,Map<Id,Account> oldMap){
+   for(Account acc : newMap.values()){
+       Account oldAcc = oldMap.get(acc.Id);
+       if(oldAcc.Active__c =='Yes' && acc.Active__c!='Yes')
+       {
+        acc.addError('Account cannot be deactivted once active');
+       }  
+   }
+  
+ }   
 }

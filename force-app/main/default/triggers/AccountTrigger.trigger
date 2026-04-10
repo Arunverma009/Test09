@@ -36,6 +36,8 @@ trigger AccountTrigger on Account (Before insert,Before Update, After insert,Aft
    {
      //AccountHandler.updatePhoneInDescription(Trigger.new,Trigger.oldMap);
      //Accounthandler.updatePhone(Trigger.new,Trigger.oldMap);
+    // AccountHandler.restrictAccount(Trigger.newMap,Trigger.oldMap);
+       AccountHandler.presentActiveCheck(Trigger.newMap,Trigger.oldMap);
    }
    if(Trigger.isBefore && Trigger.isDelete)
    {
